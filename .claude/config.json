@@ -1,0 +1,55 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(mkdir:*)",
+      "Bash(git:*)",
+      "Bash(node:*)",
+      "Bash(pnpm:*)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(del /f /s /q:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python C:/Users/hugod/OneDrive/Desktop/Zenbox/.claude/hooks/type_check.py"
+          },
+          {
+            "type": "command",
+            "command": "python C:/Users/hugod/OneDrive/Desktop/Zenbox/.claude/hooks/rgpd_check.py"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -c \"[console]::beep(500,300)\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python C:/Users/hugod/OneDrive/Desktop/Zenbox/.claude/hooks/pre_edit_check.py"
+          }
+        ]
+      }
+    ]
+  }
+}
